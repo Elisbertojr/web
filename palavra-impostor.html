@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo do Impostor</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+input, button {
+  padding: 12px;
+  font-size: 18px;
+  margin: 8px;
+}
+
+.cartas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.carta {
+  width: 120px;
+  height: 160px;
+  background: #444;
+  margin: 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  white-space: pre-line;
+  transition: background 0.3s;
+}
+
+.carta.aberta {
+  background: #222;
+}
+
+.carta.usada {
+  background: #111;
+  cursor: default;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎭 Jogo do Impostor</h1>
+
+<div id="config">
+  <p>Quantos jogadores?</p>
+  <input type="number" id="jogadores" min="3" max="15">
+  <br>
+  <button onclick="iniciar()">Começar</button>
+</div>
+
+<div class="cartas" id="cartas"></div>
+
+<script>
+const temas = {
+  Praia: ["Mar", "Areia", "Sol", "Onda", "Guarda-sol"],
+  Escola: ["Professor", "Aluno", "Prova", "Sala", "Lousa"],
+  Hospital: ["Médico", "Enfermeiro", "Remédio", "Maca", "Cirurgia"],
+  Restaurante: ["Garçom", "Cardápio", "Mesa", "Conta", "Cozinha"],
+  Aeroporto: ["Avião", "Bagagem", "Embarque", "Piloto", "Pista"],
+  Shopping: ["Loja", "Vitrine", "Escada-rolante", "Praça de alimentação", "Compras"],
+  Cinema: ["Filme", "Pipoca", "Tela", "Ingresso", "Poltrona"],
+  Academia: ["Peso", "Esteira", "Treino", "Halter", "Suor"],
+  Hotel: ["Quarto", "Recepção", "Chave", "Cama", "Hóspede"],
+  Zoológico: ["Leão", "Elefante", "Jaula", "Cuidador", "Visitante"],
+  Fazenda: ["Vaca", "Galinha", "Porco", "Cavalo", "Curral"],
+  FastFood: ["Hambúrguer", "Batata", "Refrigerante", "Combo", "Drive-thru"],
+  Pizza: ["Queijo", "Massa", "Forno", "Fatia", "Borda"],
+  Churrasco: ["Carne", "Carvão", "Grelha", "Fogo", "Sal grosso"],
+  Videogame: ["Controle", "Console", "Fase", "Jogador", "Ranking"],
+  Música: ["Cantor", "Letra", "Ritmo", "Refrão", "Melodia"],
+  Transporte: ["Ônibus", "Metrô", "Passagem", "Estação", "Motorista"],
+  Eletrônicos: ["Celular", "Bateria", "Tela", "Aplicativo", "Carregador"],
+  Casa: ["Sofá", "Mesa", "Cama", "Janela", "Porta"],
+  Escritório: ["Computador", "Cadeira", "Reunião", "Documento", "Teclado"]
+
+};
+
+let cartas = [];
+let estado = []; // 0 = fechada | 1 = aberta | 2 = usada
+
+function iniciar() {
+  const n = parseInt(document.getElementById("jogadores").value);
+  if (!n || n < 3) {
+    alert("Mínimo 3 jogadores");
+    return;
+  }
+
+  document.getElementById("config").style.display = "none";
+
+  const tema = Object.keys(temas)[Math.floor(Math.random() * Object.keys(temas).length)];
+  const palavra = temas[tema][Math.floor(Math.random() * temas[tema].length)];
+  const impostor = Math.floor(Math.random() * n);
+
+  cartas = [];
+  estado = [];
+
+  for (let i = 0; i < n; i++) {
+    cartas.push(
+      i === impostor
+        ? { tipo: "impostor" }
+        : { tipo: "normal", tema, palavra }
+    );
+    estado.push(0);
+  }
+
+  cartas.sort(() => Math.random() - 0.5);
+  renderizar();
+}
+
+function renderizar() {
+  const div = document.getElementById("cartas");
+  div.innerHTML = "";
+
+  cartas.forEach((_, i) => {
+    const el = document.createElement("div");
+    el.className = "carta";
+    el.innerText = "🎴\nTOQUE";
+    el.onclick = () => tocarCarta(i, el);
+    div.appendChild(el);
+  });
+}
+
+function tocarCarta(i, el) {
+  if (estado[i] === 0) {
+    // abrir
+    estado[i] = 1;
+    el.classList.add("aberta");
+
+    if (cartas[i].tipo === "impostor") {
+      el.innerText = "🚨\nVOCÊ É O IMPOSTOR";
+    } else {
+      el.innerText = `🎭 ${cartas[i].tema}\n📝 ${cartas[i].palavra}`;
+    }
+
+  } else if (estado[i] === 1) {
+    // fechar definitivamente
+    estado[i] = 2;
+    el.classList.remove("aberta");
+    el.classList.add("usada");
+    el.innerText = "✅";
+  }
+}
+</script>
+
+</body>
+</html>
