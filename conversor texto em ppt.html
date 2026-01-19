@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ebook → PPTX (Tema Científico Moderno)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1b33;
+      --text:#e7eefc;
+      --muted:#9fb3d9;
+      --accent:#32d6ff;
+      --accent2:#7c5cff;
+      --border:rgba(50,214,255,.18);
+    }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(124,92,255,.18), transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, rgba(50,214,255,.14), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 40px;}
+    header{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+    h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:13px;margin-top:6px}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}
+    @media (max-width: 920px){.grid{grid-template-columns:1fr}}
+    textarea{
+      width:100%;min-height:460px;resize:vertical;
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px 14px 12px;
+      color:var(--text);
+      outline:none;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      font-size:14px;line-height:1.55;
+    }
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    button{
+      appearance:none;border:none;cursor:pointer;
+      padding:10px 14px;border-radius:12px;
+      background: linear-gradient(90deg, rgba(50,214,255,.95), rgba(124,92,255,.85));
+      color:#06101f;font-weight:700;
+      box-shadow: 0 10px 20px rgba(50,214,255,.12);
+    }
+    button:disabled{opacity:.5;cursor:not-allowed}
+    input{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      color:var(--text);
+      padding:9px 10px;border-radius:12px;
+      outline:none;
+    }
+    label{font-size:12px;color:var(--muted)}
+    .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .card{padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.12)}
+    .card b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+    .card span{display:block;margin-top:2px;font-size:14px}
+    .preview{
+      margin-top:12px;
+      max-height:310px;overflow:auto;
+      border-radius:12px;border:1px solid rgba(255,255,255,.06);
+      background: rgba(0,0,0,.10);
+      padding:10px 12px;
+      font-size:13px;line-height:1.4;color:var(--text);
+    }
+    .preview .sec{margin:10px 0 12px;padding-bottom:10px;border-bottom:1px dashed rgba(255,255,255,.08)}
+    .preview .t{color:var(--accent);font-weight:800}
+    .preview .meta{color:var(--muted);font-size:12px;margin-top:3px}
+    .preview .snip{margin-top:6px;color:var(--text)}
+    .hint{font-size:12px;color:var(--muted);margin-top:10px}
+    code{color:#bfefff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Ebook → PPTX (no navegador)</h1>
+        <div class="sub">Cole texto longo (capítulos) em <b>Markdown</b> e gere <code>.pptx</code> em estilo leitura científica.</div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Nome do arquivo</label><br/>
+          <input id="filename" value="ebook_apresentacao.pptx" style="min-width:280px" />
+        </div>
+        <div style="align-self:flex-end">
+          <button id="btn">Gerar PPTX</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+<textarea id="input" spellcheck="false"># Impacto da IA na Medicina
+Um ensaio curto em formato de leitura para apresentação científica.
+
+## Introdução
+A inteligência artificial tem se consolidado como ferramenta de suporte ao diagnóstico e à decisão clínica. Nos últimos anos, o aumento de capacidade computacional e a disponibilidade de grandes bases de dados impulsionaram métodos de aprendizado profundo, especialmente em tarefas de visão computacional.
+
+Esse movimento afeta diretamente áreas como radiologia, patologia e dermatologia, nas quais a interpretação de imagens e sinais é central. Contudo, a adoção responsável exige evidências de generalização, avaliação de vieses e integração cuidadosa ao fluxo de trabalho.
+
+## Panorama e Evidências
+Em cenários de triagem, modelos podem priorizar casos de alto risco e reduzir atrasos. Em tarefas de detecção, a performance frequentemente é reportada por AUC, sensibilidade e especificidade, mas a escolha do limiar operacional depende do contexto e do custo de erro.
+
+- Acurácia isolada pode mascarar assimetrias entre classes
+- Avaliação externa é essencial para estimar generalização
+- Métricas devem refletir o risco clínico e a prevalência real
+
+## Desafios e Limitações
+Apesar do progresso, a variabilidade de equipamentos, protocolos e perfis populacionais pode degradar o desempenho. Além disso, rótulos com ruído (interobservador) e mudanças temporais no padrão de dados (dataset shift) exigem monitoramento contínuo.
+
+A interpretabilidade também permanece relevante, principalmente quando a decisão tem alto impacto. Estratégias como auditoria de subgrupos, validação prospectiva e análise de falhas ajudam a tornar resultados mais confiáveis.
+
+## Conclusão
+A IA tem potencial para ampliar capacidade assistencial e padronizar decisões, mas seu valor depende de validação rigorosa, governança e desenho centrado no usuário. Próximos passos incluem avaliação em mundo real, integração com sistemas hospitalares e mecanismos de segurança e monitoramento.</textarea>
+
+        <div class="hint">
+          Regras: <code>#</code> cria a capa; <code>##</code> define seções. Parágrafos longos são paginados automaticamente em vários slides.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="row" style="justify-content:space-between">
+          <div style="font-weight:800">Prévia (distribuição)</div>
+          <div style="font-size:12px;color:var(--muted)">contagem estimada</div>
+        </div>
+
+        <div class="kpi">
+          <div class="card"><b>Slides estimados</b><span id="kSlides">—</span></div>
+          <div class="card"><b>Seções</b><span id="kSections">—</span></div>
+        </div>
+
+        <div class="preview" id="preview"></div>
+
+        <div class="hint">
+          Dica: se você tiver um capítulo sem <code>##</code>, o app ainda pagina e usa o título “Texto”.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PptxGenJS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+  <script>
+    // =========================
+    // Parsing para "ebook"
+    // =========================
+    function parseEbookMarkdown(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+
+      let deckTitle = "Apresentação";
+      let deckSubtitle = "";
+      const sections = [];
+
+      // lê título # e subtítulo (primeira linha não vazia após #)
+      for (let i = 0; i < lines.length; i++) {
+        const ln = lines[i].trim();
+        if (ln.startsWith("# ")) {
+          deckTitle = ln.slice(2).trim() || deckTitle;
+          for (let j = i + 1; j < lines.length; j++) {
+            const l2 = lines[j].trim();
+            if (!l2) continue;
+            if (l2.startsWith("## ")) break;
+            if (l2.startsWith("# ")) break;
+            deckSubtitle = l2;
+            break;
+          }
+          break;
+        }
+      }
+
+      // divide em seções por ## (se não houver, cria uma)
+      let current = null;
+      const pushCurrent = () => { if (current) sections.push(current); current = null; };
+
+      function ensureSection() {
+        if (!current) current = { title: "Texto", blocks: [] };
+      }
+
+      // coleta blocos: parágrafo / lista
+      let paraBuf = [];
+      let listBuf = [];
+
+      function flushParagraph() {
+        if (paraBuf.length) {
+          ensureSection();
+          const text = paraBuf.join(" ").replace(/\s+/g, " ").trim();
+          if (text) current.blocks.push({ type: "para", text });
+          paraBuf = [];
+        }
+      }
+
+      function flushList() {
+        if (listBuf.length) {
+          ensureSection();
+          current.blocks.push({ type: "list", items: listBuf.slice() });
+          listBuf = [];
+        }
+      }
+
+      for (let idx = 0; idx < lines.length; idx++) {
+        const raw = lines[idx];
+        const ln = raw.trim();
+
+        if (ln.startsWith("## ")) {
+          flushParagraph(); flushList();
+          pushCurrent();
+          current = { title: ln.slice(3).trim() || "Seção", blocks: [] };
+          continue;
+        }
+
+        // ignora título # (já tratado)
+        if (ln.startsWith("# ")) {
+          flushParagraph(); flushList();
+          continue;
+        }
+
+        // quebra de parágrafo
+        if (!ln) {
+          flushParagraph();
+          flushList();
+          continue;
+        }
+
+        // lista
+        if (ln.startsWith("- ")) {
+          flushParagraph();
+          listBuf.push(ln.slice(2).trim());
+          continue;
+        }
+
+        // texto corrido
+        flushList();
+        paraBuf.push(ln);
+      }
+
+      flushParagraph(); flushList();
+      pushCurrent();
+
+      // se ficou vazio
+      if (!sections.length) sections.push({ title: "Texto", blocks: [{ type: "para", text: "Conteúdo vazio." }] });
+
+      return { deckTitle, deckSubtitle, sections };
+    }
+
+    // =========================
+    // Paginação (ebook -> slides)
+    // =========================
+    // Heurísticas (sem slider): focadas em legibilidade
+    const PAGINATION = {
+      // alvo de leitura confortável
+      maxWordsPerSlide: 95,
+      maxCharsPerSlide: 650,
+      // listas
+      maxListItemsPerSlide: 6
+    };
+
+    function countWords(s) {
+      const t = (s || "").trim();
+      if (!t) return 0;
+      return t.split(/\s+/).length;
+    }
+
+    function splitTextByWords(text, maxWords) {
+      const words = (text || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length <= maxWords) return [text.trim()];
+
+      const chunks = [];
+      let i = 0;
+      while (i < words.length) {
+        const slice = words.slice(i, i + maxWords);
+        chunks.push(slice.join(" "));
+        i += maxWords;
+      }
+      return chunks;
+    }
+
+    function paginateSection(section) {
+      // retorna array de "pages" (cada page vira slide)
+      const pages = [];
+      let page = { title: section.title, blocks: [], words: 0, chars: 0 };
+
+      function newPage() {
+        if (page.blocks.length) pages.push(page);
+        page = { title: section.title, blocks: [], words: 0, chars: 0 };
+      }
+
+      function canFit(addWords, addChars) {
+        return (page.words + addWords <= PAGINATION.maxWordsPerSlide) &&
+               (page.chars + addChars <= PAGINATION.maxCharsPerSlide);
+      }
+
+      for (const block of section.blocks) {
+        if (block.type === "para") {
+          const parts = splitTextByWords(block.text, 70); // parágrafo pode virar vários
+          for (const p of parts) {
+            const w = countWords(p);
+            const c = p.length;
+            if (!canFit(w, c)) newPage();
+            page.blocks.push({ type: "para", text: p });
+            page.words += w;
+            page.chars += c;
+          }
+        } else if (block.type === "list") {
+          // quebra lista grande
+          let i = 0;
+          while (i < block.items.length) {
+            const slice = block.items.slice(i, i + PAGINATION.maxListItemsPerSlide);
+            const w = slice.reduce((a, x) => a + countWords(x), 0);
+            const c = slice.reduce((a, x) => a + x.length, 0);
+
+            if (!canFit(w, c)) newPage();
+            page.blocks.push({ type: "list", items: slice });
+            page.words += w;
+            page.chars += c;
+
+            i += PAGINATION.maxListItemsPerSlide;
+          }
+        }
+      }
+
+      if (page.blocks.length) pages.push(page);
+      return pages;
+    }
+
+    function buildPages(parsed) {
+      const allPages = [];
+      for (const sec of parsed.sections) {
+        const pages = paginateSection(sec);
+        for (const p of pages) allPages.push(p);
+      }
+      return allPages;
+    }
+
+    // =========================
+    // Tema científico moderno (layout de leitura)
+    // =========================
+    const THEME = {
+      bg: "0B1220",
+      panel: "0F1B33",
+      text: "E7EEFC",
+      muted: "9FB3D9",
+      accent: "32D6FF",
+      accent2: "7C5CFF"
+    };
+
+    function todayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth()+1).padStart(2,"0");
+      const dd = String(d.getDate()).padStart(2,"0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    async function buildPptxEbook(parsed, pages, opts) {
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
+
+      const SLIDE_W = 13.333;
+      const SLIDE_H = 7.5;
+
+      const marginX = 0.8;
+      const marginTop = 0.55;
+      const footerH = 0.35;
+
+      // coluna central (leitura)
+      const colW = 9.0; // ~ coluna de texto (confortável)
+      const colX = (SLIDE_W - colW) / 2;
+      const colY = 1.35;
+      const colH = SLIDE_H - colY - (footerH + 0.55);
+
+      function addBackground(slide) {
+        slide.background = { color: THEME.bg };
+
+        // scanline topo
+        slide.addShape(pptx.ShapeType.rect, {
+          x: 0, y: 0, w: SLIDE_W, h: 0.12,
+          fill: { color: THEME.accent, transparency: 60 },
+          line: { color: THEME.accent, transparency: 100 }
+        });
+
+        // barra lateral
+        slide.addShape(pptx.ShapeType.rect, {
+          x: 0, y: 0, w: 0.08, h: SLIDE_H,
+          fill: { color: THEME.accent2, transparency: 35 },
+          line: { color: THEME.accent2, transparency: 100 }
+        });
+      }
+
+      function addFooter(slide, slideNo) {
+        const txt = `${opts.footerLeft || "SCIENCE • READING DECK"}  •  ${todayISO()}  •  Slide ${slideNo}`;
+        slide.addShape(pptx.ShapeType.line, {
+          x: marginX, y: SLIDE_H - footerH - 0.22, w: SLIDE_W - marginX*2, h: 0,
+          line: { color: THEME.accent, transparency: 70, width: 1 }
+        });
+        slide.addText(txt, {
+          x: marginX, y: SLIDE_H - footerH - 0.18, w: SLIDE_W - marginX*2, h: footerH,
+          fontFace: "Aptos", fontSize: 10, color: THEME.muted, align: "left"
+        });
+      }
+
+      // --- Slide 1: Capa ---
+      let slideNo = 1;
+      {
+        const s = pptx.addSlide();
+        addBackground(s);
+
+        s.addShape(pptx.ShapeType.roundRect, {
+          x: marginX, y: 1.35, w: 3.35, h: 0.45,
+          fill: { color: THEME.accent, transparency: 70 },
+          line: { color: THEME.accent, transparency: 35, width: 1 },
+          radius: 10
+        });
+        s.addText("SCIENTIFIC READING", {
+          x: marginX + 0.18, y: 1.43, w: 3.2, h: 0.35,
+          fontFace: "Aptos", fontSize: 12, bold: true, color: THEME.text
+        });
+
+        s.addText(parsed.deckTitle, {
+          x: marginX, y: 2.1, w: SLIDE_W - marginX*2, h: 1.0,
+          fontFace: "Aptos Display",
+          fontSize: 46, bold: true, color: THEME.text
+        });
+
+        if (parsed.deckSubtitle) {
+          s.addText(parsed.deckSubtitle, {
+            x: marginX, y: 3.25, w: SLIDE_W - marginX*2, h: 0.8,
+            fontFace: "Aptos",
+            fontSize: 18, color: THEME.muted
+          });
+        }
+
+        addFooter(s, slideNo);
+      }
+
+      // --- Slides: leitura paginada ---
+      for (const page of pages) {
+        slideNo += 1;
+        const s = pptx.addSlide();
+        addBackground(s);
+
+        // título da seção (discreto)
+        s.addText(page.title, {
+          x: colX, y: 0.7, w: colW, h: 0.5,
+          fontFace: "Aptos Display", fontSize: 26, bold: true,
+          color: THEME.text
+        });
+
+        s.addShape(pptx.ShapeType.line, {
+          x: colX, y: 1.15, w: 2.9, h: 0,
+          line: { color: THEME.accent, transparency: 25, width: 3 }
+        });
+
+        // “card” de leitura
+        s.addShape(pptx.ShapeType.roundRect, {
+          x: colX, y: colY, w: colW, h: colH,
+          fill: { color: THEME.panel, transparency: 6 },
+          line: { color: THEME.accent, transparency: 82, width: 1 },
+          radius: 10
+        });
+
+        // compõe texto com quebras
+        // para parágrafos, colocamos espaçamento entre eles
+        const lines = [];
+        for (const b of page.blocks) {
+          if (b.type === "para") {
+            lines.push(b.text.trim());
+            lines.push(""); // linha em branco
+          } else if (b.type === "list") {
+            for (const it of b.items) lines.push("• " + it.trim());
+            lines.push("");
+          }
+        }
+        // remove excesso de vazios no final
+        while (lines.length && !lines[lines.length - 1]) lines.pop();
+        const composed = lines.join("\n");
+
+        // texto (layout e-book)
+        s.addText(composed, {
+          x: colX + 0.55, y: colY + 0.55, w: colW - 1.1, h: colH - 1.1,
+          fontFace: "Aptos",
+          fontSize: 18,
+          color: THEME.text,
+          valign: "top",
+          align: "left",
+          // lineSpacing é suportado no PptxGen; melhora leitura
+          lineSpacingMultiple: 1.2
+        });
+
+        addFooter(s, slideNo);
+      }
+
+      return pptx;
+    }
+
+    // =========================
+    // UI + Preview
+    // =========================
+    const $ = (id) => document.getElementById(id);
+    const input = $("input");
+    const preview = $("preview");
+    const kSlides = $("kSlides");
+    const kSections = $("kSections");
+    const btn = $("btn");
+
+    function escapeHtml(s){
+      return (s||"").replace(/[&<>"']/g, (c) => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+      }[c]));
+    }
+
+    function summarizePage(page) {
+      // pega um snippet inicial (primeiros ~140 chars de parágrafo/lista)
+      for (const b of page.blocks) {
+        if (b.type === "para" && b.text) return b.text.slice(0, 160) + (b.text.length > 160 ? "…" : "");
+        if (b.type === "list" && b.items?.length) return "• " + b.items[0].slice(0, 150) + (b.items[0].length > 150 ? "…" : "");
+      }
+      return "";
+    }
+
+    function renderPreview() {
+      const parsed = parseEbookMarkdown(input.value);
+      const pages = buildPages(parsed);
+
+      kSections.textContent = parsed.sections.length;
+      kSlides.textContent = 1 + pages.length;
+
+      preview.innerHTML = "";
+
+      // capa
+      const cap = document.createElement("div");
+      cap.className = "sec";
+      cap.innerHTML = `<div class="t">Capa</div>
+        <div class="meta"><b>${escapeHtml(parsed.deckTitle)}</b>${parsed.deckSubtitle ? ` • <span style="color:var(--muted)">${escapeHtml(parsed.deckSubtitle)}</span>` : ""}</div>`;
+      preview.appendChild(cap);
+
+      // por seção: contar páginas
+      const byTitle = new Map();
+      for (const p of pages) {
+        byTitle.set(p.title, (byTitle.get(p.title) || 0) + 1);
+      }
+
+      // mostra seções na ordem original
+      for (const sec of parsed.sections) {
+        const n = byTitle.get(sec.title) || 0;
+        const firstPage = pages.find(p => p.title === sec.title);
+        const snip = firstPage ? summarizePage(firstPage) : "";
+        const d = document.createElement("div");
+        d.className = "sec";
+        d.innerHTML = `<div class="t">${escapeHtml(sec.title)}</div>
+          <div class="meta">Slides gerados: <b>${n}</b> • Blocos: <b>${sec.blocks.length}</b></div>
+          <div class="snip">${escapeHtml(snip)}</div>`;
+        preview.appendChild(d);
+      }
+    }
+
+    input.addEventListener("input", renderPreview);
+    renderPreview();
+
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.textContent = "Gerando…";
+
+      try {
+        const parsed = parseEbookMarkdown(input.value);
+        const pages = buildPages(parsed);
+
+        const pptx = await buildPptxEbook(parsed, pages, {
+          footerLeft: "SCIENCE • READING DECK"
+        });
+
+        const fname = ($("filename").value || "ebook_apresentacao.pptx").trim();
+        await pptx.writeFile({ fileName: fname.endsWith(".pptx") ? fname : (fname + ".pptx") });
+      } catch (e) {
+        console.error(e);
+        alert("Falhou ao gerar o PPTX. Veja o console para detalhes.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gerar PPTX";
+      }
+    });
+  </script>
+</body>
+</html>
